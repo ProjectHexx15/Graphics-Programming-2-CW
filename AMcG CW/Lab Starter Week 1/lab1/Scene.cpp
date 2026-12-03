@@ -9,6 +9,7 @@
 #include "ObjectLoader.h"
 #include "ResourceManager.h"
 #include "EnviornmentMap.h"
+#include <SDL/SDL.h>
 
 // contains alll renderable objects and resources for the sceen
 
@@ -44,14 +45,16 @@ void Scene::Init()
     ResourceManager::LoadShader("Gem", "..\\Assets\\Shaders\\crystal_apple.vert", "..\\Assets\\Shaders\\crystal_apple.frag");
     ResourceManager::LoadShader("Cupcake", "..\\Assets\\Shaders\\cupcake.vert", "..\\Assets\\Shaders\\cupcake.frag", "..\\Assets\\Shaders\\cupcake.geom");
     ResourceManager::LoadShader("Kitty", "..\\Assets\\Shaders\\kitty.vert", "..\\Assets\\Shaders\\kitty.frag");
+	ResourceManager::LoadShader("Terrain", "..\\Assets\\Shaders\\terrain.vert", "..\\Assets\\Shaders\\terrain.frag");
 
     ResourceManager::LoadTexture("GemTexture", "..\\Assets\\Textures\\GemTexture.png");
     ResourceManager::LoadTexture("CupcakeTexture", "..\\Assets\\Textures\\CupcakeTexture.png");
-    ResourceManager::LoadTexture("KittyTexture", "..\\Assets\\Textures\\CupcakeTexture.png");
+    ResourceManager::LoadTexture("KittyTexture", "..\\Assets\\Textures\\KittyTexture.png");
+	ResourceManager::LoadTexture("TerrainTexture", "..\\Assets\\Textures\\TerrainFlowerTexture.jpg");
 
     ResourceManager::LoadModel("Gem", "..\\Assets\\Objects\\gem.obj");
     ResourceManager::LoadModel("Cupcake", "..\\Assets\\Objects\\cupcake.obj");
-    ResourceManager::LoadModel("Kitty", "..\\Assets\\Objects\\cupcake.obj");
+    ResourceManager::LoadModel("Kitty", "..\\Assets\\Objects\\kitty.obj");
 
 
     auto gemShader =  ResourceManager::GetShader("Gem");
@@ -64,6 +67,7 @@ void Scene::Init()
 
     _gem = std::make_shared<Entity>(gemModel, gemMaterial);
     _gem->GetTransform().SetScale(glm::vec3(1.0f));
+	_gem->GetTransform().SetPos(glm::vec3(0.0f, 1.8f, 0.0f));
   
     AddEntity(_gem);
 
@@ -76,7 +80,7 @@ void Scene::Init()
 
     _cupcake = std::make_shared<Entity>(cupcakeModel, cupcakeMaterial);
     _cupcake->GetTransform().SetScale(glm::vec3(1.0f));
-    _cupcake->GetTransform().SetPos(glm::vec3(0.0f, 0.0f, 2.0f));
+    _cupcake->GetTransform().SetPos(glm::vec3(3.5f, 0.0f, 1.5f));
     _cupcake->GetTransform().SetRot(glm::vec3(0.0f, 45.0f, 0.0f));
 
     AddEntity(_cupcake);
@@ -89,8 +93,8 @@ void Scene::Init()
 
     _kitty = std::make_shared<Entity>(kittyModel, kittyMaterial);
     _kitty->GetTransform().SetScale(glm::vec3(1.0f));
-    _kitty->GetTransform().SetPos(glm::vec3(0.0f, 0.0f, -2.0f));
-    _kitty->GetTransform().SetRot(glm::vec3(0.0f, 45.0f, 0.0f));
+    _kitty->GetTransform().SetPos(glm::vec3(0.0f, -0.6f, -0.8f));
+    _kitty->GetTransform().SetRot(glm::vec3(0.0f, 0.0f, 0.0f));
 
     AddEntity(_kitty);
 
@@ -99,9 +103,12 @@ void Scene::Init()
 void Scene::Update(float deltaTime)
 {
     float target = _explode ? 0.35f : 0.0f;
+    float time = SDL_GetTicks() / 1000.0f;
 
     _explosionAmount += (target - _explosionAmount) * deltaTime * 0.5f;
 
+	_gem->GetTransform().SetRot(glm::vec3(0.0f, time * 50.0f, 0.0f));
+	_gem->GetTransform().SetPos(glm::vec3(0.0f, 1.8f + sin(time * 2.0f) * 0.1f, 0.0f));
 
 	if (_camera)
 	{

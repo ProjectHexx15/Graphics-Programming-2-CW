@@ -11,6 +11,7 @@ class ParticleEmitter;
 class Material;
 class Shader;
 class EnviornmentMap;
+class Terrain;
 
 class Scene
 {
@@ -56,4 +57,8 @@ private:
 
     std::shared_ptr<Camera> _camera;
     std::shared_ptr<Skybox> _skybox;
+
+	std::shared_ptr<Terrain> _terrain;
+	std::shared_ptr<Shader> _terrainShader;
+	std::shared_ptr<Material> _terrainMaterial;
 };

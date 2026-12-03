@@ -14,8 +14,6 @@ public:
 
     void Draw() const;
     void LoadModel(const std::string& filename);
-
-private:
     void InitModel(const IndexedModel& model);
 
 private:
