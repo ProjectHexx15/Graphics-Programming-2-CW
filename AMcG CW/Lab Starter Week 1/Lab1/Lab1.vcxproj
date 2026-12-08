@@ -60,15 +60,21 @@
     <ClCompile Include="Window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="..\Assets\Shaders\candy.frag" />
+    <None Include="..\Assets\Shaders\candy.vert" />
     <None Include="..\Assets\Shaders\cupcake.frag" />
     <None Include="..\Assets\Shaders\cupcake.geom" />
     <None Include="..\Assets\Shaders\cupcake.vert" />
     <None Include="..\Assets\Shaders\crystal_apple.frag" />
     <None Include="..\Assets\Shaders\crystal_apple.vert" />
+    <None Include="..\Assets\Shaders\pastel_watercolour.frag" />
+    <None Include="..\Assets\Shaders\pastel_watercolour.vert" />
     <None Include="..\Assets\Shaders\skybox.frag" />
     <None Include="..\Assets\Shaders\skybox.vert" />
     <None Include="..\Assets\Shaders\kitty.frag" />
     <None Include="..\Assets\Shaders\kitty.vert" />
+    <None Include="..\Assets\Shaders\terrain.frag" />
+    <None Include="..\Assets\Shaders\terrain.vert" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{D246FDDF-B30E-4F14-80F8-095FA4E04ECF}</ProjectGuid>

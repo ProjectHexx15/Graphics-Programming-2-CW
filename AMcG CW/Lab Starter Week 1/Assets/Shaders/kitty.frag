@@ -17,27 +17,48 @@ void main()
 
 	float lighting =max(dot(N, L), 0.0);
 
-	if(lighting > 0.75)
-    {
-        lighting = 1.0;
-    }
-    else if(lighting > 0.45)
-    {
-        lighting = 0.70;
-    }
-    else
-    {
-        lighting = 0.35;
-    }
+lighting =
+    smoothstep(
+        0.0,
+        1.0,
+        lighting);
 
+lighting =
+    mix(
+        0.65,
+        1.0,
+        lighting);
     vec3 colour = texture(u_Texture, TexCoords).rgb;
     colour *= lighting;
 
+    colour =
+    mix(
+        colour,
+        vec3(
+            1.0,
+            0.92,
+            0.98),
+        0.20);
+
 	float rim = 1.0 - max(dot(N, V), 0.0);
 	rim = pow(rim, 3.0);
+vec3 rimColour =
+    vec3(
+        1.0,
+        0.95,
+        1.0);
 
-	vec3 rimColour = vec3(1.0, 0.9, 1.0);
-    colour += rimColour * rim * 0.35;
+colour +=
+    rimColour
+    * rim
+    * 0.15;
+
+    colour +=
+    vec3(
+        1.0,
+        0.94,
+        0.98)
+    * 0.15;
 
 	FragColor = vec4(colour, 1.0);
 

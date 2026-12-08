@@ -43,6 +43,17 @@ private:
 
     std::vector<std::shared_ptr<Entity>> _entitties;
 
+    std::shared_ptr<Entity> _flower;
+    std::shared_ptr<Entity> _tree;
+    std::shared_ptr<Entity> _rock;
+    std::shared_ptr<Entity> _grass;
+
+    std::shared_ptr<Entity> _candy;
+    std::shared_ptr<Entity> _lollypop;
+    std::shared_ptr<Entity> _sprinkles;
+
+    std::shared_ptr<Shader> pastelShader;
+
     std::shared_ptr<Material> gemMaterial;
     std::shared_ptr<Shader> gemShader;
     std::shared_ptr<Entity> _gem;
@@ -59,6 +70,8 @@ private:
     std::shared_ptr<Skybox> _skybox;
 
 	std::shared_ptr<Terrain> _terrain;
-	std::shared_ptr<Shader> _terrainShader;
-	std::shared_ptr<Material> _terrainMaterial;
+    std::shared_ptr<Shader> _terrainShader;
+    std::shared_ptr<Material> _terrainMaterial;
+
+
 };

@@ -46,7 +46,10 @@ void Camera::Rotate(float xOffset, float yOffset)
 
     _pitch += yOffset * sensitivity;
 
-    _pitch = glm::clamp(_pitch, -89.0f, 89.0f);
+    _pitch = glm::clamp(
+        _pitch,
+        20.0f,
+        75.0f);
 }
 
 void Camera::Zoom(float amount)

@@ -17,7 +17,10 @@ uniform float u_Time;
 void main()
 {
 	vec4 worldPos = u_Model * vec4(aPosition, 1.0);
-	worldPos.y += sin(u_Time * 2.0 + aPosition.x * 4.0) * 0.03;
+	worldPos.y +=
+    sin(
+        u_Time * 1.2)
+    * 0.015;
 	WorldPos = worldPos.xyz;
 
 	WorldNormal = mat3(transpose(inverse(u_Model))) * aNormal;

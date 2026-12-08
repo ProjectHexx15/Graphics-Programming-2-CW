@@ -10,8 +10,6 @@ void Model::AddMesh(std::shared_ptr<Mesh> mesh)
 
 void Model::Draw() const
 {
-    std::cout << "Meshes: " << _meshes.size() << std::endl;
-
     for (const auto& mesh : _meshes)
     {
         mesh->Draw();

@@ -26,8 +26,17 @@ void Terrain::GenerateTerrain()
 	{
 		for (int x = 0; x < _vertexCount; x++)
 		{
-			float worldX = (float)x / ((float)_vertexCount - 1) * _scale;
-			float worldZ = (float)z / ((float)_vertexCount - 1) * _scale;
+			float worldX =
+				((float)x /
+					((float)_vertexCount - 1)
+					* _scale)
+				- (_scale * 0.5f);
+
+			float worldZ =
+				((float)z /
+					((float)_vertexCount - 1)
+					* _scale)
+				- (_scale * 0.5f);
 
 			float height =
 				_perlinNoise.noise(
@@ -103,14 +112,32 @@ void Terrain::Draw()
 
 float Terrain::GetHeight(float worldX, float worldZ) const
 {
-	int gridX = (int)(worldX / _scale * (_vertexCount - 1));
-	int gridZ = (int)(worldZ / _scale * (_vertexCount - 1));
+	float localX =
+		worldX + (_scale * 0.5f);
+
+	float localZ =
+		worldZ + (_scale * 0.5f);
+
+	int gridX =
+		(int)(localX /
+			_scale *
+			(_vertexCount - 1));
+
+	int gridZ =
+		(int)(localZ /
+			_scale *
+			(_vertexCount - 1));
+
 	if (gridX < 0 || gridX >= _vertexCount - 1 || gridZ < 0 || gridZ >= _vertexCount - 1)
 	{
 		return 0.0f;
 	}
-	float xCoord = fmod(worldX / _scale, 1.0f);
-	float zCoord = fmod(worldZ / _scale, 1.0f);
+	float xCoord =
+		fmod(localX / _scale, 1.0f);
+
+	float zCoord =
+		fmod(localZ / _scale, 1.0f);
+
 	float height;
 	if (xCoord <= (1.0f - zCoord))
 	{

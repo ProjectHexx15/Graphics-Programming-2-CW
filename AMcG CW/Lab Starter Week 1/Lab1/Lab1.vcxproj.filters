@@ -146,10 +146,10 @@
     <ClCompile Include="EnviornmentMap.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PerlinNoise.cpp">
-      <Filter>Resource Files</Filter>
-    </ClCompile>
     <ClCompile Include="Terrain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PerlinNoise.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -179,6 +179,24 @@
       <Filter>Resource Files</Filter>
     </None>
     <None Include="..\Assets\Shaders\cupcake.geom">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\terrain.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\terrain.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\pastel_watercolour.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\pastel_watercolour.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\candy.frag">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="..\Assets\Shaders\candy.vert">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>

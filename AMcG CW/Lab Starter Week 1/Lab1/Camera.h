@@ -29,6 +29,6 @@ private:
 	glm::mat4 _projection;
 
 	float _yaw = 0.0f;
-	float _pitch = 10.0f;
+	float _pitch = 45.0f;
 
 };
