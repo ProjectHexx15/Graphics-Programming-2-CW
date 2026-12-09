@@ -5,6 +5,7 @@
 
 Application::Application()
 {
+	_window = std::make_unique<Window>(1280, 720, "Amie's Coursework Scene");
 }
 
 Application::~Application()
@@ -15,7 +16,9 @@ Application::~Application()
 
 void Application::Init()
 {
-	_window = std::make_unique<Window>(1280, 720, "Amie's Coursework Scene");
+	std::string title = "Amie's Coursework Scene";
+
+	SDL_SetWindowTitle(GetWindow()->GetWindow(), title.c_str());
 
 	_scene = new Scene();
 	_scene->Init();
@@ -35,6 +38,12 @@ void Application::Run()
 		_deltaTime = currentTime - _lastFrameTime;
 		_lastFrameTime = currentTime;
 
+		_fps = 1.0f / (_deltaTime > 0.0001f ? _deltaTime: 0.0001f);
+
+		std::string title = "Amie's Coursework Scene | FPS: " + std::to_string(static_cast<int>(_fps));
+
+		SDL_SetWindowTitle(GetWindow()->GetWindow(), title.c_str());
+
 		Input();
 		Update();
 		Render();
@@ -46,11 +55,6 @@ void Application::Run()
 void Application::Input()
 {
 	_window->PollEvents();
-
-	if (_window->IsEPressed())
-	{
-		_scene->ToggleExplosion();
-	}
 
 	_scene->ProcessMouseMotion(_window->GetMouseDeltaX(), _window->GetMouseDeltaY());
 

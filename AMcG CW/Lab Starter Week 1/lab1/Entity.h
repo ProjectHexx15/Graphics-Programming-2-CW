@@ -18,7 +18,25 @@ public:
 
     void Draw(const Camera& camera, float explosionAmount = 0.0f) const;
 
+    enum class LODLevel
+    {
+        High,
+        Medium,
+        Low
+    };
+
+    LODLevel GetLOD(float distance) const;
+
+    void SetExplosionOffset(float offset);
+    float GetExplosionOffset() const;
+
+    void SetExplodingObject(bool value);
+    bool IsExplodingObject() const;
+
 private:
+
+    bool _isExplodingObject = false;
+    float _explosionOffset = 0.0f;
 
     Transform _transform;
 

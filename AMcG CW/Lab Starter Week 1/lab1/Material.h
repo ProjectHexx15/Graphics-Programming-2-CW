@@ -6,6 +6,7 @@
 class Shader;
 class Texture;
 
+// Defines an objects appearewnce through shaders, textures and cubemaps
 class Material
 {
 public:

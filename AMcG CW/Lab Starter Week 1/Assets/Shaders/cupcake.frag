@@ -1,5 +1,7 @@
 #version 450 core
 
+// creates sylized lighting, colour blending and rim highliths
+
 in vec2 TexCoord;
 in vec3 WorldPos;
 in vec3 WorldNormal;

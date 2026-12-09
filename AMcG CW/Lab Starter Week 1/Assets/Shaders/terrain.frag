@@ -9,16 +9,13 @@ out vec4 FragColor;
 
 uniform sampler2D u_Texture;
 
+// Shades terrain using height-based colouring and uses simple directional lighting.
+
 void main()
 {
-vec3 grassColour =
-    vec3(0.80, 0.96, 0.82);
-
-vec3 dirtColour =
-    vec3(0.96, 0.88, 0.78);
-
-vec3 rockColour =
-    vec3(0.88, 0.86, 0.96);
+	vec3 grassColour = vec3(0.80, 0.96, 0.82);
+	vec3 dirtColour = vec3(0.96, 0.88, 0.78);
+	vec3 rockColour = vec3(0.88, 0.86, 0.96);
 	vec3 terrainColour;
 
 	if(Height < 0.5)

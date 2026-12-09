@@ -5,6 +5,7 @@
 #include "stb_image.h"
 #include <iostream>
 
+// Loads image files and creates GPU textures for rendering
 class Texture
 {
 public:

@@ -5,6 +5,7 @@
 #include "Buffer.h"
 #include "obj_loader.h"
 
+// Stores mesh geometry and manages GPU vertex and index buffers
 class Mesh
 {
 public:

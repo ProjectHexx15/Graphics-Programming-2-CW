@@ -4,6 +4,7 @@
 
 #include <glm/glm.hpp>
 
+// Manages and upload of OpenGL shader programs
 class Shader
 {
 public:

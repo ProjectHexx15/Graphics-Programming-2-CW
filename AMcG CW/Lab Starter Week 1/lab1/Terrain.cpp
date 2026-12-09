@@ -26,45 +26,22 @@ void Terrain::GenerateTerrain()
 	{
 		for (int x = 0; x < _vertexCount; x++)
 		{
-			float worldX =
-				((float)x /
-					((float)_vertexCount - 1)
-					* _scale)
-				- (_scale * 0.5f);
+			float worldX = ((float)x / ((float)_vertexCount - 1) * _scale)- (_scale * 0.5f);
+			float worldZ = ((float)z / ((float)_vertexCount - 1) * _scale) - (_scale * 0.5f);
 
-			float worldZ =
-				((float)z /
-					((float)_vertexCount - 1)
-					* _scale)
-				- (_scale * 0.5f);
-
-			float height =
-				_perlinNoise.noise(
-					(worldX + noiseOffsetX) * 0.05f,
-					(worldZ + noiseOffsetZ) * 0.05f)
-				* 1.5f;
+			float height = _perlinNoise.noise((worldX + noiseOffsetX) * 0.05f, (worldZ + noiseOffsetZ) * 0.05f) * 1.5f;
 
 			model.positions.push_back(glm::vec3(worldX, height, worldZ));
 			model.texCoords.push_back(glm::vec2((float)x / ((float)_vertexCount - 1), (float)z / ((float)_vertexCount - 1)));
 		}
 	}
 
-	auto sampleHeight =
-		[&](int x, int z)
+	auto sampleHeight = [&](int x, int z)
 		{
-			x = glm::clamp(
-				x,
-				0,
-				_vertexCount - 1);
+			x = glm::clamp(x, 0, _vertexCount - 1);
+			z = glm::clamp(z, 0, _vertexCount - 1);
 
-			z = glm::clamp(
-				z,
-				0,
-				_vertexCount - 1);
-
-			return model.positions[
-				z * _vertexCount + x
-			].y;
+			return model.positions[z * _vertexCount + x].y;
 		};
 
 	for (int z = 0; z < _vertexCount - 1; z++)
@@ -112,50 +89,31 @@ void Terrain::Draw()
 
 float Terrain::GetHeight(float worldX, float worldZ) const
 {
-	float localX =
-		worldX + (_scale * 0.5f);
+	float localX = worldX + (_scale * 0.5f);
+	float localZ = worldZ + (_scale * 0.5f);
 
-	float localZ =
-		worldZ + (_scale * 0.5f);
-
-	int gridX =
-		(int)(localX /
-			_scale *
-			(_vertexCount - 1));
-
-	int gridZ =
-		(int)(localZ /
-			_scale *
-			(_vertexCount - 1));
+	int gridX = (int)(localX / _scale * (_vertexCount - 1));
+	int gridZ = (int)(localZ / _scale * (_vertexCount - 1));
 
 	if (gridX < 0 || gridX >= _vertexCount - 1 || gridZ < 0 || gridZ >= _vertexCount - 1)
 	{
 		return 0.0f;
 	}
-	float xCoord =
-		fmod(localX / _scale, 1.0f);
 
-	float zCoord =
-		fmod(localZ / _scale, 1.0f);
+	float xCoord = fmod(localX / _scale, 1.0f);
+
+	float zCoord = fmod(localZ / _scale, 1.0f);
 
 	float height;
 	if (xCoord <= (1.0f - zCoord))
 	{
-		height = glm::mix(_heightMap[gridZ * _vertexCount + gridX].y,
-			_heightMap[gridZ * _vertexCount + gridX + 1].y,
-			xCoord);
-		height = glm::mix(height,
-			_heightMap[(gridZ + 1) * _vertexCount + gridX].y,
-			zCoord);
+		height = glm::mix(_heightMap[gridZ * _vertexCount + gridX].y, _heightMap[gridZ * _vertexCount + gridX + 1].y, xCoord);
+		height = glm::mix(height, _heightMap[(gridZ + 1) * _vertexCount + gridX].y, zCoord);
 	}
 	else
 	{
-		height = glm::mix(_heightMap[(gridZ + 1) * _vertexCount + gridX].y,
-			_heightMap[(gridZ + 1) * _vertexCount + gridX + 1].y,
-			xCoord);
-		height = glm::mix(height,
-			_heightMap[gridZ * _vertexCount + gridX + 1].y,
-			zCoord);
+		height = glm::mix(_heightMap[(gridZ + 1) * _vertexCount + gridX].y, _heightMap[(gridZ + 1) * _vertexCount + gridX + 1].y, xCoord);
+		height = glm::mix(height, _heightMap[gridZ * _vertexCount + gridX + 1].y, zCoord);
 	}
 
 	return height;

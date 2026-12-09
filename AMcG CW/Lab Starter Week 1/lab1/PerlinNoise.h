@@ -1,6 +1,8 @@
 #pragma once
 #include <vector>
 
+// Generates noise for terrain generation
+
 class PerlinNoise
 {
 public:

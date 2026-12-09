@@ -1,5 +1,7 @@
 #version 450 core
 
+// uses texture distortion and colour blending to recreate a watercolour paint effect + FOG!!!
+
 layout(location = 0) in vec3 WorldPos;
 layout(location = 1) in vec3 WorldNormal;
 layout(location = 2) in vec2 TexCoords;
@@ -38,6 +40,14 @@ void main()
 
 	colour *= 1.0 + pigment * 0.12;
 
+	float distanceToCamera = length(u_CameraPos - WorldPos);
+	float fogFactor = exp(-distanceToCamera * 0.04);
+
+	fogFactor = clamp(fogFactor, 0.0, 1.0);
+
+	vec3 fogColour = vec3(0.95, 0.90, 0.98);
+
+	colour = mix(fogColour, colour, fogFactor);
 	FragColor = vec4(colour, 1.0);
 
 }

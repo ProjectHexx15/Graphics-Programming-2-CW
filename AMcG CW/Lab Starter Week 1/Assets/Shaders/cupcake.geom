@@ -1,5 +1,7 @@
 #version 450 core
 
+// creates the explosion effect by moving triangles away from the center of the model
+
 layout(triangles) in;
 layout(triangle_strip, max_vertices = 3) out;
 

@@ -4,6 +4,7 @@
 #include "Model.h"
 #include "obj_loader.h"
 
+// Convers obj models into assets for the application
 class ObjectLoader
 {
 public:

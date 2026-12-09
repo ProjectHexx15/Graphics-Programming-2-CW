@@ -5,6 +5,7 @@
 #include <sstream>
 #include <fstream>
 
+// Reads, compiles and links shader files into OpenGL shader programs
 class ShaderLoader
 {
 

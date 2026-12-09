@@ -8,6 +8,8 @@ uniform float u_time;
 
 uniform samplerCube u_EnvironmentMap;
 
+// Samples the environment cubemap to render the animated skybox, watercolour pigment 
+
 void main()
 {
     vec3 dir = normalize(TexCoords);

@@ -5,6 +5,7 @@
 
 #include <GL/glew.h>
 
+// Loads and manages cubemap textures used for environment mapping effects.
 class EnvironmentMap
 {
 public:

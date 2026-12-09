@@ -10,8 +10,11 @@ class Skybox;
 class ParticleEmitter;
 class Material;
 class Shader;
-class EnviornmentMap;
+class EnvironmentMap;
 class Terrain;
+class EntityFactory;
+
+// Creates, manages, renders all objects and systems within the 3D scene
 
 class Scene
 {
@@ -23,23 +26,31 @@ public:
     void Update(float deltaTime);
     void Render();
 
+    void LoadResources();
+
+    void CreateCamera();
+
+    void CreateSkybox();
+
+    void CreateTerrain();
+
+    void CreateMainObjects();
+
+    void PopulateEnvironment();
+
     void AddEntity(std::shared_ptr<Entity> entity);
 
     void SetCamera(std::shared_ptr<Camera> camera);
     void SetSkybox(std::shared_ptr<Skybox> skybox);
 
-    void Scene::ToggleExplosion();
-
     void ProcessMouseMotion(int xRel, int yRel);
     void ProcessMouseWheel(float delta);
 
     std::shared_ptr<Camera> GetCamera() const;
+
     const std::vector<std::shared_ptr<Entity>>& GetEntities() const;
 
 private:
-
-    float _explosionAmount = 0.0f;
-    bool _explode = false;
 
     std::vector<std::shared_ptr<Entity>> _entitties;
 
@@ -72,6 +83,8 @@ private:
 	std::shared_ptr<Terrain> _terrain;
     std::shared_ptr<Shader> _terrainShader;
     std::shared_ptr<Material> _terrainMaterial;
+
+    std::shared_ptr<EnvironmentMap> _environmentMap;
 
 
 };

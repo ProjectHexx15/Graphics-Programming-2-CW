@@ -6,6 +6,7 @@
 #include "glm/glm.hpp"
 #include <vector>
 
+// Procedurally generates and renders terrain using Perlin Noise height values
 class Terrain
 {
 public:

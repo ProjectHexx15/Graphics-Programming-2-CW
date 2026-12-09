@@ -5,6 +5,8 @@
 #include <vector>
 #include <string>
 
+// Extractes geometry, texture coords and normals from obj files
+
 struct OBJIndex
 {
     unsigned int vertexIndex;

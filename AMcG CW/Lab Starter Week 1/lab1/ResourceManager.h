@@ -9,6 +9,8 @@ class Texture;
 class Model;
 class Material;
 
+// Loads, stores and shares shaders, models, textures and materials throughout the engine
+
 class ResourceManager
 {
 public:

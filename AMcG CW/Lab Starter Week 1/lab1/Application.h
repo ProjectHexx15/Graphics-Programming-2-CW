@@ -5,6 +5,7 @@
 class Window;
 class Scene;
 
+// Responsible for intializing the engine, maingame loop, rendering, recieving inpuy and shuting down the application
 
 class Application
 {
@@ -16,6 +17,7 @@ private:
 	bool _isRunning;
 
 	float _deltaTime = 0.0f;
+	float _fps = 0.0f;
 
 	float _lastFrameTime = 0.0f;
 

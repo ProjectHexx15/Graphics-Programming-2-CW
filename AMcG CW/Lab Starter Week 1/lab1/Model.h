@@ -5,6 +5,7 @@
 
 #include "Mesh.h"
 
+// Represents a renderavble asset of one or more meshes
 class Model
 {
 public:
